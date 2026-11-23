@@ -1,0 +1,48 @@
+{
+  "source_image": "/Users/mara/.codex/generated_images/01a20779-f646-7610-8237-9c18f71fb2d6/exec-f037e3a3-dac6-42f6-b31b-e3b585ff2ef2.png",
+  "source_sha256": "0b54f077bc4aa3bf18edf1e313fe3b88d2d00e974e4312482133ad9e56b35538",
+  "position_source": "../chess-start-position.svg",
+  "board_texture": "chess-board-styled.png",
+  "result": "home-v2-chess-corrected.png",
+  "board_corners_clockwise_from_top_left": [
+    [
+      758.0,
+      226.5
+    ],
+    [
+      926.0,
+      226.5
+    ],
+    [
+      940.0,
+      337.0
+    ],
+    [
+      746.0,
+      337.0
+    ]
+  ],
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "orientation": "White at left; black at right; each back rank top-to-bottom R N B Q K B N R",
+  "piece_count": 32,
+  "squares": 64,
+  "empty_central_ranks": 4,
+  "back_rank_symbols_top_to_bottom": [
+    "R",
+    "N",
+    "B",
+    "Q",
+    "K",
+    "B",
+    "N",
+    "R"
+  ],
+  "changed_pixels_bounding_box": [
+    744,
+    224,
+    943,
+    340
+  ],
+  "outside_board_region_unchanged": true,
+  "method": "Deterministic styling of the verified board, followed by a four-corner perspective transform and alpha compositing. No image generation."
+}

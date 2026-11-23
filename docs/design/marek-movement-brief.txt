@@ -1,0 +1,11 @@
+Movement asset production brief — 2026-11-23
+
+Reference: public/avatar/marek-pixel-portrait-v2.png (approved appearance).
+Tool: built-in image_gen, transparent-background sprite-sheet generation.
+Source output retained as docs/design/marek-movement-source.png.
+
+Create an exactly aligned 4-column, 8-row sheet of full-body Marek sprites on a transparent background. Rows face north/back, northeast/back-right, east/right, southeast/front-right, south/front, southwest/front-left, west/left and northwest/back-left. Each row contains idle, left-foot stride, passing pose and right-foot stride. Keep each full body isolated with adequate transparent margins. No labels, floor, scenery or cast shadows. Use the approved illustrated pixel-game appearance and consistent scale across frames.
+
+Preserve the full symmetric dark beard, straight dark hair with slightly receding temples, plain grey raglan sweatshirt, regular light-blue jeans, small circular New Yorker gentleman patch on the anatomical left thigh, and low white Nike shoes with black swooshes and small orange tongue detail. Do not mirror the patch onto the other leg. Back views hide the front patch naturally. Do not redesign the character.
+
+Runtime preparation: isolate the principal alpha-connected body in each source cell, normalize each direction to the idle body's scale, align feet, and pack into 128×256 cells. Keep the source and crop metadata so individual frames can be refined later.

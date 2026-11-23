@@ -1,0 +1,20 @@
+.reveal {
+  --opening-height: 100vh;
+  --opening-height: 100dvh;
+  --reveal-overlap: var(--opening-height);
+}
+
+.opening { height: var(--opening-height); }
+
+.content {
+  position: sticky;
+  top: 0;
+  margin-top: calc(-1 * var(--reveal-overlap));
+}
+
+.spacer { height: var(--reveal-overlap); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { --reveal-overlap: 0px; }
+  .content { position: relative; top: auto; }
+}

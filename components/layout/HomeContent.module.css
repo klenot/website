@@ -1,0 +1,25 @@
+.homepage {
+  --home-gutter: 16px;
+  --home-section-space: 48px;
+  --home-content-width: 1200px;
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--home-section-space);
+  padding-top: var(--home-section-space);
+}
+
+.sections:empty { display: none; }
+
+@media (min-width: 600px) {
+  .homepage {
+    --home-gutter: 24px;
+    --home-section-space: 64px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .homepage { --home-gutter: 32px; }
+}

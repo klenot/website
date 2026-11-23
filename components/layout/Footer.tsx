@@ -58,10 +58,10 @@ export default function Footer({
 
   return (
     <div className="relative">
-      {/* Contact section — scrolls over the panel, white bg with rounded bottom */}
+      {/* Content-sized contact section; spacing follows the homepage rhythm. */}
       <section
         id="contact-footer"
-        className="relative z-10 flex min-h-[70vh] flex-col items-center justify-center gap-8 rounded-b-3xl bg-white px-6 text-center"
+        className="relative z-10 flex flex-col items-center gap-8 rounded-b-3xl bg-white px-[var(--home-gutter,16px)] py-[var(--home-section-space,48px)] text-center"
       >
         <div className="flex w-fit flex-col items-stretch gap-5">
           <p className="px-4 font-mono font-regular text-black">
@@ -101,11 +101,11 @@ export default function Footer({
             Let&apos;s connect and make it happen.
           </p>
 
-          <div className="mt-6 flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             <button
               type="button"
               onClick={() => setProBonoOpen(true)}
-              className="cursor-pointer font-mono text-xs font-medium text-black transition-[font-weight] duration-300 ease-out hover:font-bold"
+              className="inline-flex min-h-12 items-center cursor-pointer font-mono text-xs font-medium text-black transition-[font-weight] duration-300 ease-out hover:font-bold"
             >
               pro bono
             </button>
@@ -113,7 +113,7 @@ export default function Footer({
               href="https://calendar.notion.so/meet/klenoticmarek/can-we-meet"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-xs font-medium text-black transition-[font-weight] duration-300 ease-out hover:font-bold"
+              className="inline-flex min-h-12 items-center font-mono text-xs font-medium text-black transition-[font-weight] duration-300 ease-out hover:font-bold"
             >
               book a meeting
             </a>
@@ -123,9 +123,9 @@ export default function Footer({
 
       <ProBonoModal open={proBonoOpen} onClose={() => setProBonoOpen(false)} />
 
-      {/* Bottom panel — sticky at viewport bottom, slides out from behind the CTA */}
+      {/* The footer follows the contact content within the reveal layer. */}
       <footer
-        className="relative sticky bottom-0 z-0 -mt-5 overflow-hidden px-6 pt-16 pb-4"
+        className="relative z-0 -mt-6 overflow-hidden px-[var(--home-gutter,16px)] pt-12 pb-6"
         style={{ background: "linear-gradient(to bottom, #0082FF, #110058)" }}
       >
         <Image

@@ -1,0 +1,346 @@
+{
+  "source": "marek-movement-source.png",
+  "tool": "built-in image_gen",
+  "runtime": "../../public/rooms/marek-movement.webp",
+  "frame_width": 128,
+  "frame_height": 256,
+  "directions": [
+    "n",
+    "ne",
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw"
+  ],
+  "idle_frame": 0,
+  "walking_frames": [
+    1,
+    2,
+    3,
+    2
+  ],
+  "frames": [
+    {
+      "direction": "n",
+      "frame": 0,
+      "source_bounds": [
+        75,
+        8,
+        149,
+        210
+      ]
+    },
+    {
+      "direction": "n",
+      "frame": 1,
+      "source_bounds": [
+        74,
+        7,
+        150,
+        209
+      ]
+    },
+    {
+      "direction": "n",
+      "frame": 2,
+      "source_bounds": [
+        75,
+        7,
+        149,
+        209
+      ]
+    },
+    {
+      "direction": "n",
+      "frame": 3,
+      "source_bounds": [
+        76,
+        7,
+        150,
+        210
+      ]
+    },
+    {
+      "direction": "ne",
+      "frame": 0,
+      "source_bounds": [
+        83,
+        8,
+        145,
+        211
+      ]
+    },
+    {
+      "direction": "ne",
+      "frame": 1,
+      "source_bounds": [
+        75,
+        8,
+        154,
+        210
+      ]
+    },
+    {
+      "direction": "ne",
+      "frame": 2,
+      "source_bounds": [
+        73,
+        8,
+        146,
+        210
+      ]
+    },
+    {
+      "direction": "ne",
+      "frame": 3,
+      "source_bounds": [
+        72,
+        8,
+        155,
+        210
+      ]
+    },
+    {
+      "direction": "e",
+      "frame": 0,
+      "source_bounds": [
+        92,
+        9,
+        133,
+        210
+      ]
+    },
+    {
+      "direction": "e",
+      "frame": 1,
+      "source_bounds": [
+        73,
+        9,
+        160,
+        209
+      ]
+    },
+    {
+      "direction": "e",
+      "frame": 2,
+      "source_bounds": [
+        91,
+        9,
+        134,
+        210
+      ]
+    },
+    {
+      "direction": "e",
+      "frame": 3,
+      "source_bounds": [
+        67,
+        9,
+        161,
+        210
+      ]
+    },
+    {
+      "direction": "se",
+      "frame": 0,
+      "source_bounds": [
+        78,
+        9,
+        141,
+        210
+      ]
+    },
+    {
+      "direction": "se",
+      "frame": 1,
+      "source_bounds": [
+        69,
+        9,
+        160,
+        210
+      ]
+    },
+    {
+      "direction": "se",
+      "frame": 2,
+      "source_bounds": [
+        75,
+        9,
+        141,
+        210
+      ]
+    },
+    {
+      "direction": "se",
+      "frame": 3,
+      "source_bounds": [
+        70,
+        9,
+        160,
+        210
+      ]
+    },
+    {
+      "direction": "s",
+      "frame": 0,
+      "source_bounds": [
+        76,
+        8,
+        147,
+        208
+      ]
+    },
+    {
+      "direction": "s",
+      "frame": 1,
+      "source_bounds": [
+        76,
+        8,
+        149,
+        209
+      ]
+    },
+    {
+      "direction": "s",
+      "frame": 2,
+      "source_bounds": [
+        74,
+        8,
+        148,
+        208
+      ]
+    },
+    {
+      "direction": "s",
+      "frame": 3,
+      "source_bounds": [
+        75,
+        8,
+        148,
+        209
+      ]
+    },
+    {
+      "direction": "sw",
+      "frame": 0,
+      "source_bounds": [
+        79,
+        8,
+        147,
+        209
+      ]
+    },
+    {
+      "direction": "sw",
+      "frame": 1,
+      "source_bounds": [
+        72,
+        8,
+        150,
+        209
+      ]
+    },
+    {
+      "direction": "sw",
+      "frame": 2,
+      "source_bounds": [
+        76,
+        8,
+        149,
+        209
+      ]
+    },
+    {
+      "direction": "sw",
+      "frame": 3,
+      "source_bounds": [
+        71,
+        8,
+        149,
+        209
+      ]
+    },
+    {
+      "direction": "w",
+      "frame": 0,
+      "source_bounds": [
+        90,
+        9,
+        132,
+        209
+      ]
+    },
+    {
+      "direction": "w",
+      "frame": 1,
+      "source_bounds": [
+        65,
+        9,
+        153,
+        209
+      ]
+    },
+    {
+      "direction": "w",
+      "frame": 2,
+      "source_bounds": [
+        89,
+        9,
+        137,
+        209
+      ]
+    },
+    {
+      "direction": "w",
+      "frame": 3,
+      "source_bounds": [
+        63,
+        9,
+        158,
+        209
+      ]
+    },
+    {
+      "direction": "nw",
+      "frame": 0,
+      "source_bounds": [
+        84,
+        8,
+        142,
+        210
+      ]
+    },
+    {
+      "direction": "nw",
+      "frame": 1,
+      "source_bounds": [
+        73,
+        8,
+        149,
+        209
+      ]
+    },
+    {
+      "direction": "nw",
+      "frame": 2,
+      "source_bounds": [
+        73,
+        8,
+        148,
+        210
+      ]
+    },
+    {
+      "direction": "nw",
+      "frame": 3,
+      "source_bounds": [
+        73,
+        8,
+        149,
+        210
+      ]
+    }
+  ]
+}

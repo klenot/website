@@ -1,0 +1,15 @@
+Asset: public/avatar/marek-pixel-portrait-v2.png
+Generation: built-in image_gen; alpha transparency verified.
+Source: public/avatar/marek-pixel-portrait.png
+Revision: smaller integrated circular patch; mostly straight hair with subtle temple recession.
+Previous portrait retained. Website layouts unchanged.
+
+Final prompt:
+Use case: identity-preserve / precise-object-edit.
+Edit the supplied finished pixel-art portrait. It is the EDIT TARGET. Change ONLY the hair and the thigh patch as described below. Preserve the approved face, dense symmetrical full beard, expression, pose, proportions, grey sweatshirt with smooth shoulders, light-blue regular-fit jeans, white low-top sneakers with black swooshes and orange NIKE lettering, and pixel-art style.
+
+HAIR: mostly STRAIGHT dark espresso-brown hair, with substantially less tousled volume and fewer spiky tufts than the reference. A natural short, gently side-swept hairstyle with straight strands lying flatter. Show a SUBTLE EARLY RECEDING HAIRLINE at the two temple corners: slight symmetrical corner recession and a little more exposed forehead at the temples. Keep good coverage over the top, no bald crown, no exaggerated deep recession, no ageing the face. The effect should be a natural everyday straight-haired man, not a fluffy curly hairstyle.
+
+PATCH: keep the same CIRCULAR illustrated patch on the same thigh, but reduce its diameter by about 18%. Integrate it naturally into the denim: a thinner quieter stitched edge, slightly worn woven texture, lower-contrast off-white/soft blue-grey cloth background, modestly faded colours, and subtle shading following the jeans. No bright thick cream badge border, no hard dark outline, no sticker-like raised edge. It must still be a recognisable round sewn patch with the red-blazered gentleman in a tall dark top hat holding a yellow banana peel near his nose; preserve this subject and pose. Do not turn it into plain red/yellow shapes or make it disappear into the denim.
+
+Maintain the exact full-body three-quarter composition with head and shoes fully visible. Preserve genuine alpha transparency, no background colour, no atmosphere or glow, no shadow, no text, no inset panels or extra objects. Deliver one standalone transparent PNG character asset.

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import BlogList from "@/components/elements/BlogList";
 import { getPostsFromNotion } from "@/lib/notion";
+import styles from "./HomeSection.module.css";
 
 export default async function Blog() {
   const posts = await getPostsFromNotion("blog");
@@ -8,17 +9,15 @@ export default async function Blog() {
   if (posts.length === 0) return null;
 
   return (
-    <section id="blog" className="flex w-full justify-center py-16 shrink-0">
-      <div className="flex flex-col items-center w-full max-w-[1200px] px-4">
-        <div className="flex flex-col gap-4 w-full">
-          <h2 className="text-4xl font-mono font-bold text-black mb-4">Blog</h2>
+    <section id="blog" className={styles.section}>
+      <div className={styles.container}>
+        <h2 className="text-4xl font-mono font-bold text-black">Blog</h2>
 
-          <BlogList posts={posts.slice(0, 6)} source="homepage" />
+        <BlogList posts={posts.slice(0, 6)} source="homepage" />
 
-          <Link href="/blog" className="text-link-cta mt-12 self-end pr-4">
-            see all
-          </Link>
-        </div>
+        <Link href="/blog" className="text-link-cta self-end pr-4">
+          see all
+        </Link>
       </div>
     </section>
   );

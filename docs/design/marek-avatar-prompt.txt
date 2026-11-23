@@ -1,0 +1,12 @@
+Asset: public/avatar/marek-pixel-portrait.png
+Generation: built-in image_gen; transparent background requested and alpha verified.
+Source: approved revised avatar study, 2026-11-23.
+Intended use: office welcome screen and/or CV/About portrait; placement pending user preference.
+
+Final prompt:
+Edit the provided approved pixel-art avatar sheet into ONE clean, finished, reusable WEBSITE PORTRAIT ASSET.
+Use ONLY the LEFT three-quarter full-body character from the reference. Preserve his approved face, dark espresso hair, full dense symmetrical dark beard, body proportions, relaxed hands-in-pockets pose, grey crewneck sweatshirt with no shoulder seam lines, light-blue regular-fit straight jeans, and white low-top Nike sneakers with black swooshes and orange NIKE lettering. Do not redesign or restyle him. Keep the crisp pixel-art rendering and all identity details faithfully unchanged.
+
+ONE DESIGN CORRECTION: the illustrated patch on his left thigh must be a TRUE CIRCLE, not square and not a rounded rectangle. A small circular cream/off-white woven patch with a circular stitched border. Inside the circle preserve the depicted gentleman in a red blazer, tall black top hat, holding a yellow banana peel between thumb and index finger near his nose. Adapt the existing approved illustration to the circular boundary. Keep the patch at its existing sensible thigh size and location. No square white corners.
+
+EXTRACT the single full-body three-quarter character, centered with comfortable transparent margin, head and both shoes completely visible. Remove the other character, all text, headings, labels, patch/shoe inset details, separators and the background. Output a genuine TRANSPARENT-BACKGROUND PNG with alpha, no background colour, no checkerboard drawn into the image, no drop shadow, no floor, no frame, no additional objects. This is a polished standalone asset for the actual portfolio website.

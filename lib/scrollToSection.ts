@@ -1,8 +1,4 @@
 function getRevealHeight(firstPanel: HTMLElement): number {
-  const spacer = firstPanel.nextElementSibling;
-  if (spacer instanceof HTMLElement && spacer.hasAttribute("aria-hidden")) {
-    return spacer.offsetHeight;
-  }
   return firstPanel.offsetHeight;
 }
 
@@ -79,7 +75,11 @@ export function scrollToSection(id: string): void {
 
   const revealHeight = getRevealHeight(firstPanel);
   const targetInFirstPanel = firstPanel.contains(target);
-  const stickyParent = target.closest<HTMLElement>('[class*="sticky"]');
+  const stickyParent = target.closest<HTMLElement>('[data-reveal-content], [class*="sticky"]');
+  if (!targetInFirstPanel && !stickyParent) {
+    window.scrollTo({ top: fallbackDocTop, behavior: "smooth" });
+    return;
+  }
   const hasScrollDrivenSticky = Boolean(
     stickyParent && target.contains(stickyParent),
   );

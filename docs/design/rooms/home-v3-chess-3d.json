@@ -1,0 +1,302 @@
+{
+  "result": "home-v3-chess-3d.png",
+  "detail": "home-v3-chess-3d-detail.png",
+  "original_approved_room": "home-v2-chess-corrected.png",
+  "table_patch": "home-v3-small-table-patch.png",
+  "piece_atlas": "chess-3d-sprite-atlas.png",
+  "board_surface": "chess-3d-board-surface.png",
+  "chess_layer": "home-v3-chess-3d-layer.png",
+  "piece_order_top_to_bottom": "R N B Q K B N R",
+  "white_left_black_right": true,
+  "piece_count": 32,
+  "squares": 64,
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "board_quad": [
+    [
+      792.0,
+      273.0
+    ],
+    [
+      892.0,
+      273.0
+    ],
+    [
+      899.0,
+      325.0
+    ],
+    [
+      786.0,
+      325.0
+    ]
+  ],
+  "piece_anchors": [
+    {
+      "row": 0,
+      "col": 0,
+      "kind": "R",
+      "x": 799.4420587377442,
+      "y": 276.61670144264207,
+      "scale": 0.039930672410311736
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "kind": "P",
+      "x": 811.6114065199345,
+      "y": 276.61670144264207,
+      "scale": 0.039930672410311736
+    },
+    {
+      "row": 0,
+      "col": 6,
+      "kind": "p",
+      "x": 872.4581454308856,
+      "y": 276.61670144264207,
+      "scale": 0.039930672410311736
+    },
+    {
+      "row": 0,
+      "col": 7,
+      "kind": "r",
+      "x": 884.6274932130758,
+      "y": 276.61670144264207,
+      "scale": 0.039930672410311736
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "kind": "N",
+      "x": 798.8923931098824,
+      "y": 282.3476232734886,
+      "scale": 0.04049764489043614
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "kind": "P",
+      "x": 811.2345325050629,
+      "y": 282.3476232734886,
+      "scale": 0.040497644890436515
+    },
+    {
+      "row": 1,
+      "col": 6,
+      "kind": "p",
+      "x": 872.9452294809657,
+      "y": 282.3476232734886,
+      "scale": 0.04049764489043614
+    },
+    {
+      "row": 1,
+      "col": 7,
+      "kind": "n",
+      "x": 885.2873688761464,
+      "y": 282.3476232734886,
+      "scale": 0.04049764489043614
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "kind": "B",
+      "x": 798.3268933361032,
+      "y": 288.24363502065876,
+      "scale": 0.04108095007270974
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "kind": "P",
+      "x": 810.846801929691,
+      "y": 288.24363502065876,
+      "scale": 0.04108095007270974
+    },
+    {
+      "row": 2,
+      "col": 6,
+      "kind": "p",
+      "x": 873.4463448976294,
+      "y": 288.24363502065876,
+      "scale": 0.04108095007270974
+    },
+    {
+      "row": 2,
+      "col": 7,
+      "kind": "b",
+      "x": 885.9662534912171,
+      "y": 288.24363502065876,
+      "scale": 0.04108095007270974
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "kind": "Q",
+      "x": 797.744865219326,
+      "y": 294.3119745193096,
+      "scale": 0.041681304011803866
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "kind": "P",
+      "x": 810.4477388229233,
+      "y": 294.3119745193096,
+      "scale": 0.041681304011803484
+    },
+    {
+      "row": 3,
+      "col": 6,
+      "kind": "p",
+      "x": 873.9621068409098,
+      "y": 294.3119745193096,
+      "scale": 0.041681304011803484
+    },
+    {
+      "row": 3,
+      "col": 7,
+      "kind": "q",
+      "x": 886.664980444507,
+      "y": 294.3119745193096,
+      "scale": 0.041681304011803484
+    },
+    {
+      "row": 4,
+      "col": 0,
+      "kind": "K",
+      "x": 797.1455733808674,
+      "y": 300.5603089720737,
+      "scale": 0.04229946524064166
+    },
+    {
+      "row": 4,
+      "col": 1,
+      "kind": "P",
+      "x": 810.0368389780155,
+      "y": 300.5603089720737,
+      "scale": 0.04229946524064166
+    },
+    {
+      "row": 4,
+      "col": 6,
+      "kind": "p",
+      "x": 874.4931669637552,
+      "y": 300.5603089720737,
+      "scale": 0.042299465240642035
+    },
+    {
+      "row": 4,
+      "col": 7,
+      "kind": "k",
+      "x": 887.3844325609032,
+      "y": 300.5603089720737,
+      "scale": 0.04229946524064166
+    },
+    {
+      "row": 5,
+      "col": 0,
+      "kind": "B",
+      "x": 796.5282381607199,
+      "y": 306.99676726737596,
+      "scale": 0.0429362379677208
+    },
+    {
+      "row": 5,
+      "col": 1,
+      "kind": "P",
+      "x": 809.6135678270729,
+      "y": 306.99676726737596,
+      "scale": 0.04293623796772117
+    },
+    {
+      "row": 5,
+      "col": 6,
+      "kind": "p",
+      "x": 875.0402161588381,
+      "y": 306.99676726737596,
+      "scale": 0.04293623796772042
+    },
+    {
+      "row": 5,
+      "col": 7,
+      "kind": "b",
+      "x": 888.1255458251912,
+      "y": 306.99676726737596,
+      "scale": 0.04293623796772154
+    },
+    {
+      "row": 6,
+      "col": 0,
+      "kind": "N",
+      "x": 795.892032233571,
+      "y": 313.62997526146916,
+      "scale": 0.04359247556763902
+    },
+    {
+      "row": 6,
+      "col": 1,
+      "kind": "P",
+      "x": 809.1773581208514,
+      "y": 313.62997526146916,
+      "scale": 0.04359247556763902
+    },
+    {
+      "row": 6,
+      "col": 6,
+      "kind": "p",
+      "x": 875.6039875572537,
+      "y": 313.62997526146916,
+      "scale": 0.0435924755676394
+    },
+    {
+      "row": 6,
+      "col": 7,
+      "kind": "n",
+      "x": 888.8893134445343,
+      "y": 313.62997526146916,
+      "scale": 0.04359247556763902
+    },
+    {
+      "row": 7,
+      "col": 0,
+      "kind": "R",
+      "x": 795.2360769096833,
+      "y": 320.46909434619306,
+      "scale": 0.0442690843966869
+    },
+    {
+      "row": 7,
+      "col": 1,
+      "kind": "P",
+      "x": 808.7276073924832,
+      "y": 320.46909434619306,
+      "scale": 0.0442690843966869
+    },
+    {
+      "row": 7,
+      "col": 6,
+      "kind": "p",
+      "x": 876.185259806482,
+      "y": 320.46909434619306,
+      "scale": 0.04426908439668653
+    },
+    {
+      "row": 7,
+      "col": 7,
+      "kind": "r",
+      "x": 889.6767902892818,
+      "y": 320.46909434619306,
+      "scale": 0.0442690843966869
+    }
+  ],
+  "changed_pixels_bbox": [
+    724,
+    213,
+    961,
+    449
+  ],
+  "method": "Built-in ImageGen for a smaller blank tabletop and isolated 3D-rendered pieces; exact placement and compositing from verified starting-position SVG.",
+  "generation_mode": "Built-in image_gen, followed by deterministic sprite compositing authorized in the conversation.",
+  "prompts": {
+    "table": "Precise local edit to the small chess table at the back of this room, between the two cream chairs. Make the wooden TABLETOP visibly smaller: reduce its width and depth to about 72 percent of current dimensions, keeping its height and centre, so it is a compact side table with a top about 55-60 cm across. Keep a modest black pedestal below it. Remove the entire chessboard and all chess pieces for now, leaving an EMPTY plain oak tabletop with subtle woodgrain, ready for an accurately rendered chess set to be composited later. Keep the two chairs unchanged. Reconstruct only the small portions of background revealed by the smaller tabletop. Preserve every other element exactly: sofa, TV cabinet, V8 engine, books, hand chair, guitar, plants, room, camera, evening lighting, art style. No new objects, no text, no additional board or chess pieces.",
+    "pieces": "Create a NEW transparent-background sprite atlas of TWELVE isolated, genuinely three-dimensional Staunton chess pieces. The reference room is ONLY a visual style reference: polished softly illustrated 3D game art, warm natural light. Do NOT include the room, chessboard, tabletop or any environment. EXACT layout: six equally spaced columns, two rows. Top row ivory-white pieces, left to right ROOK, KNIGHT, BISHOP, QUEEN, KING, PAWN. Bottom row charcoal-black pieces, same order ROOK, KNIGHT, BISHOP, QUEEN, KING, PAWN. One solitary piece per cell, all clearly separated by generous transparent space, nothing touching neighbouring cells. All pieces are solid sculpted volumes with rounded bases, turned waists, soft realistic shading and subtle reflections. Rook castellated turret, knight recognisable horse head, bishop mitre with diagonal slit, queen spiked crown, king traditional CROSS on top, pawn round ball. Ivory-white knight faces to the RIGHT; charcoal-black knight faces to the LEFT. View every piece from the SAME elevated three-quarter camera, looking down 33 degrees, visible elliptical tops and frontal volume, vertical bodies remain vertical. Lights from upper-left, small soft contact shadows at feet. Shared physical scale: king tallest, queen slightly shorter, bishop next, knight and rook medium, pawn smallest. Align all feet to one baseline within each row. Simple clean understated turned-wood silhouettes, ivory and dark ebony materials, no ornaments or extra decorative bands. Intended to be composited at small scale onto a tabletop in the reference illustration. Wide 1536x1024 composition. Truly transparent background. No labels, letters, coordinates, captions, borders, platform, pedestal other than the pieces' own round bases, checker pattern or extra objects."
+  }
+}

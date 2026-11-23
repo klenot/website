@@ -1,33 +1,37 @@
 "use client";
 
-import { useMeasuredHeight } from "@/hooks/useMeasuredHeight";
+import styles from "./FirstPanel.module.css";
 
 /**
- * The 1st panel overlays the pinned 2nd panel (absolute, z-10) and scrolls away.
- * Because it's out of flow, it can't create its own scroll room — so we measure
- * its height and mirror it onto a spacer. This keeps the reveal correct no matter
- * how many sections are added, and stops the panel's content from overflowing on
- * top of the 2nd panel.
+ * The opening scrolls over one continuous, pinned content layer. Keeping the
+ * footer in that layer avoids an empty viewport after short project lists.
+ * One viewport of overlap and an equal spacer cancel out: document height is
+ * opening + content. CSS sizes all three together before hydration, with no
+ * scroll interception or scroll-driven resizing of the artwork.
  */
 export default function FirstPanel({
   children,
+  revealedContent,
 }: {
   children: React.ReactNode;
+  revealedContent: React.ReactNode;
 }) {
-  const { ref, height } = useMeasuredHeight<HTMLElement>();
-
   return (
-    <>
+    <div className={`${styles.reveal} relative isolate flex flex-col`}>
       <section
-        ref={ref}
         id="1st-panel"
-        className="absolute inset-x-0 top-0 z-10 flex flex-col"
+        className={`${styles.opening} relative z-10 shrink-0`}
       >
         {children}
       </section>
 
-      {/* scroll track mirrored to the panel's real height */}
-      <div aria-hidden style={{ height }} />
-    </>
+      <div
+        data-reveal-content
+        className={`${styles.content} z-0 shrink-0 bg-white`}
+      >
+        {revealedContent}
+      </div>
+      <div aria-hidden className={`${styles.spacer} shrink-0`} />
+    </div>
   );
 }

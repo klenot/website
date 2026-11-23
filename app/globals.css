@@ -366,6 +366,18 @@ body::-webkit-scrollbar,
   animation-name: cv-ticker-down;
 }
 
+.cv-hero-photo {
+  --cv-hero-end: 360px;
+}
+
+@media (max-width: 767px) {
+  .cv-hero-photo {
+    /* Square side matches the 16:9 start height so the photo shrinks
+       instead of growing into the viewport. */
+    --cv-hero-end: calc((100vw - 2rem) * 9 / 16);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cv-ticker-track {
     animation: none;
@@ -381,7 +393,7 @@ body::-webkit-scrollbar,
   }
 
   .cv-hero-photo {
-    width: 360px !important;
+    width: var(--cv-hero-end) !important;
     max-width: 100% !important;
     aspect-ratio: 1 / 1 !important;
   }

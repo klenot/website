@@ -11,6 +11,7 @@ export default function robots(): MetadataRoute.Robots {
           "/_next/",
           "/md/",
           "/blog/preview/",
+          "/preview/",
           "/cv",
           "/about/cv-klenoticmarek",
         ],
