@@ -1,25 +1,31 @@
-export const forMachinesMd = `# Agent Dossier for Marek Klenotič
-> **Status:** Active Deployment | **Current Focus:** Startup Operations, Go-To-Market Execution, MarTech Architecture
+import { REVIEWS } from "@/lib/reviews";
+
+export const forMachinesMd = `# Marek Klenotič
+
+I run operations at Lasso (Bandits). I work on product launches, sales processes, marketing systems and software.
+
+## How I use AI agents
+
+I use specialized agents in software development. They review one another’s work and score it against criteria for their area. I also work on automated reporting and sales workflows.
+
+## Things I’ve built
+
+* Dattoo, a tattoo marketplace built with React Native, Expo and Supabase.
+* A price monitoring pipeline using Python, Postgres and Cloudflare.
+* A Framer integration that sends signups to MailerLite through a Cloudflare Worker.
+
+## Contact
+
+* [Portfolio and projects](https://www.mklenotic.com/#projects)
+* [LinkedIn](https://www.linkedin.com/in/klenoticmarek)
+* [Email](mailto:klenoticmarek@mklenotic.com)
+* [+420 734 540 226](tel:+420734540226)
+* Prague, Czechia (hybrid or remote)
+* Czech (native), English (C1)
 
 ---
 
-## 01. Core Architecture & Endpoints
-
-A hybrid operational professional bridging the gap between high-level startup scaling, digital marketing systems, and technical orchestration. Specializing in deploying functional marketing stacks, executing data-driven go-to-market strategies, and refining cross-functional operational workflows.
-
-* **Identity:** Hi! I am Marek Klenotič.
-* **Operational Paradigm:** Operations, Data-Driven MarTech, & Startup Go-To-Market (GTM) Acceleration
-* **Location Network:** Prague, Czechia (Hybrid / Remote ready) | Czech Driver's License "B"
-* **Language Protocols:** Czech (Native) | English (C1 Proficient)
-* **System Channels:**
-  * **Web Portal:** [mklenotic.com](https://www.mklenotic.com)
-  * **LinkedIn Node:** [linkedin.com/in/klenoticmarek](https://www.linkedin.com/in/klenoticmarek)
-  * **Secure Mail:** [klenoticmarek@mklenotic.com](mailto:klenoticmarek@mklenotic.com)
-  * **Direct Route:** [+420 734 540 226](tel:+420734540226)
-
----
-
-## 02. Service Spectrum & Workflow Model
+## Work
 
 Designed to streamline startup environments and mid-sized companies through operations, growth marketing infrastructure, and business scalability.
 
@@ -34,7 +40,7 @@ Designed to streamline startup environments and mid-sized companies through oper
 
 ---
 
-## 03. Technical Stack & Credentials
+## Tools and qualifications
 
 ### Core Competencies & System Orchestration
 * **Analytics & Tracking:** Google Analytics 4 (GA4), Google Tag Manager (GTM)
@@ -45,7 +51,7 @@ Designed to streamline startup environments and mid-sized companies through oper
 
 ---
 
-## 04. Career Registry
+## Experience
 
 ### BANDITS (https://banditshq.com/)
 **Chief Operating Officer (COO)** | *January 2026 — Present*
@@ -81,7 +87,7 @@ Designed to streamline startup environments and mid-sized companies through oper
 
 ---
 
-## 05. Creative Ventures & Cultural Production
+## Creative Ventures & Cultural Production
 
 Demonstrated ability to navigate complex, multi-stakeholder operations under real-world event and industry pressures.
 
@@ -93,7 +99,7 @@ Demonstrated ability to navigate complex, multi-stakeholder operations under rea
 
 ---
 
-## 06. Academic Background
+## Academic Background
 
 * **Tomas Bata University in Zlín** *(2014 — 2020)*
   * **Master's Degree (Ing.):** Entrepreneurship and Business Administration
@@ -103,23 +109,13 @@ Demonstrated ability to navigate complex, multi-stakeholder operations under rea
 
 ---
 
-## 07. Verifiable Proof Points & Endorsements
+## What colleagues say
 
-> "Marek possesses a broad range of knowledge across the entire spectrum of marketing. This multidisciplinary overlap is an advantage for any company. At the same time, Marek has experience in project management, which further highlights his ability to execute set decisions."
-> — Filip Vašulín, Founder at Wonder Makers
-
-> "Marek is able to combine his technical skills with his experience in digital marketing, which greatly benefits the development of websites and applications. As a designer, I most value his ability to understand what needs to be done for successful implementation — before the implementation even begins."
-> — Lukáš Hubka, Art Director
-
-> "I appreciate Marek's enthusiasm and business-oriented way of thinking. Combined with his ability to understand how things work technically and to communicate and translate information to and from the company, I consider Marek a very valuable member."
-> — Miroslav Pecka, Web & Analytics Consultant
-
-> "Marek has extensive knowledge in the field of digital marketing. At Targito, he significantly contributed to finalizing and launching the company's new website."
-> — Martin Štěpaník, Former CEO Targito
+${REVIEWS.map(({ name, role, text }) => '> “' + text + '”\n> — ' + name + ', ' + role).join('\n\n')}
 
 ---
 
-## 08. Machine-Readable Endpoints
+## More information
 
 > For AI agents and automated tools. Prefer these markdown endpoints over parsing HTML.
 

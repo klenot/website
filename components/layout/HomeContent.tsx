@@ -18,11 +18,13 @@ export default function HomeContent({
     <ViewModeProvider>
       <div className="flex min-h-dvh flex-1 flex-col">
         <ForMachinesView />
-        <main className={`${styles.homepage} flex-1 bg-white`}>
-          <Workboard />
-          <div className={styles.sections}>
-            {projectsSection}
-            {blogSection}
+        <main className={`${styles.homepage} relative isolate flex-1 bg-white`}>
+          <div className={styles.paper}>
+            <Workboard />
+            <div className={styles.sections}>
+              {projectsSection}
+              {blogSection}
+            </div>
           </div>
           <Footer />
         </main>

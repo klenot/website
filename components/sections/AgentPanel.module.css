@@ -1,0 +1,23 @@
+.panel {
+  width: min(44rem, calc(100% - 32px));
+  max-height: 90dvh;
+  margin: auto;
+  padding: clamp(16px, 4vw, 36px);
+  border: 1px solid #2b7fff;
+  color: #141414;
+  background: white;
+  font: 400 .9375rem/1.55 var(--font-ibm-plex-mono), monospace;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+.panel::backdrop { background: #1118274d; }
+.panel header, .endpoint, .panel footer, .panel dl div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; }
+.panel h2 { font-size: 1.65rem; letter-spacing: -.05em; }
+.panel h3 { font-size: 1.15rem; margin-top: 24px; }
+.panel blockquote, .endpoint { background: #f4f7fc; padding: 14px; margin-top: 12px; }
+.panel button, .panel a { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; color: #005dcc; }
+.panel button:hover, .panel a:hover { text-decoration: underline; }
+.panel p, .panel dd { color: #505763; font-size: .875rem; }
+.panel dl, .panel footer, .panel p { margin-top: 16px; }
+.panel dl div { padding-block: 10px; border-bottom: 1px solid #e1e4eb; }
+.panel code { font: inherit; }

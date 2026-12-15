@@ -1,16 +1,29 @@
 "use client";
 
+import TypeLayer from "./TypeLayer";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useViewMode } from "@/hooks/useViewMode";
 import { REVIEWS } from "@/lib/reviews";
 import styles from "./Workboard.module.css";
 
-const subjects = ["messy data.", "marketing tech.", "team workflows.", "go-to-market."];
-const quotes = REVIEWS.map(review => ({
-  ...review,
-  excerpt: review.text.split(/(?<=\.) /)[0],
-}));
+function colleague(line: string, author: number, sentence: number) {
+  const review = REVIEWS[author];
+  return { line, review, excerpt: review.text.split(/(?<=\.) /)[sentence] };
+}
+
+const takes = [
+  colleague("I follow through.", 5, 0),
+  colleague("I think ahead.", 0, 1),
+  colleague("I ship websites.", 3, 1),
+  { line: "I’m Marek Klenotič.", excerpt: "I run operations at Lasso." },
+  { line: "I also build.", excerpt: "I use AI agents to build software." },
+  colleague("I ask how it works.", 2, 0),
+  colleague("I wear a few hats.", 1, 1),
+  colleague("I like a blank page.", 6, 0),
+  colleague("I work with people.", 4, 2),
+];
 
 function Rewrite({ text, speed, animate }: { text: string; speed: number; animate: boolean }) {
   const [length, setLength] = useState(animate ? 0 : text.length);
@@ -38,74 +51,52 @@ function Rewrite({ text, speed, animate }: { text: string; speed: number; animat
 }
 
 export default function Workboard() {
-  const board = useRef<HTMLElement>(null);
-  const [visible, setVisible] = useState(false);
-  const [paused, setPaused] = useState(false);
   const [step, setStep] = useState(0);
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
-  const { mode, toggle } = useViewMode();
-  const running = visible && !paused && !reduced && mode === "humans";
-  const index = step % quotes.length;
-  const quote = quotes[index];
-  const subject = subjects[step % subjects.length];
-
-  useEffect(() => {
-    let inView = false;
-    const update = () => setVisible(inView && !document.hidden);
-    const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      update();
-    });
-    observer.observe(board.current!);
-    document.addEventListener("visibilitychange", update);
-    return () => {
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", update);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!running) return;
-    const timer = window.setTimeout(() => setStep(value => value + 1), 9000);
-    return () => window.clearTimeout(timer);
-  }, [running, step]);
-
-  function move(direction: number) {
-    setPaused(true);
-    setStep(value => (value + direction + subjects.length * quotes.length) % (subjects.length * quotes.length));
-  }
+  const { toggle } = useViewMode();
+  const take = takes[step % takes.length];
+  const { line, excerpt } = take;
+  const review = "review" in take ? take.review : undefined;
+  const next = () => setStep(value => value + 1);
 
   return (
-    <section ref={board} className={styles.board} aria-label="Introduction">
+    <section className={styles.board} aria-label="Introduction">
       <div className={styles.sheet}>
         <header className={styles.header}>
-          <strong>Marek Klenotič</strong>
-          <span>Prague, CZ</span>
+          <Image src="/favicon.ico" alt="Marek Klenotič" width={40} height={40} unoptimized />
         </header>
-        <h1 className={styles.headline}>
-          I make sense of<br />
-          <span className={styles.selection}>
-            <i aria-hidden /><i aria-hidden /><i aria-hidden /><i aria-hidden />
-            <Rewrite key={step} text={subject} animate={running && step !== 0} speed={48} />
-          </span>
-        </h1>
-        <section id="reviews" className={styles.reviews} aria-label="Reviews">
-          <figure aria-live={paused || reduced ? "polite" : "off"}>
-            <blockquote>
-              <Rewrite key={step} text={'“' + quote.excerpt + '”'} animate={running && step !== 0} speed={12} />
-            </blockquote>
-            <figcaption>{quote.name} <span>· {quote.role}</span></figcaption>
+        <div className={styles.intro}>
+          <h1 className={styles.headline}>
+            <TypeLayer onNext={next}>
+              <Rewrite key={step} text={line} animate={!reduced && step !== 0} speed={36} />
+            </TypeLayer>
+          </h1>
+          <figure id="reviews" className={styles.review} aria-live="polite" aria-atomic="true">
+            {review ? (
+              <>
+                <blockquote key={step}>“{excerpt}”</blockquote>
+                <figcaption>{review.name} <span>· {review.role}</span></figcaption>
+              </>
+            ) : (
+              <p key={step}><span className="sr-only">{line} </span>{excerpt}</p>
+            )}
           </figure>
-          <div className={styles.controls}>
-            <button onClick={() => move(-1)} aria-label="Previous review">←</button>
-            <span>{String(index + 1).padStart(2, "0")} / {String(quotes.length).padStart(2, "0")}</span>
-            <button onClick={() => move(1)} aria-label="Next review">→</button>
-            {!reduced && <button className={styles.pause} onClick={() => setPaused(!paused)}>{paused ? "Play" : "Pause"}</button>}
-          </div>
-        </section>
+          <button className={styles.next} onClick={next}>
+            Another take
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M20 12a8 8 0 1 1-2.343-5.657L20 8.686" />
+              <path d="M20 3.686v5h-5" />
+            </svg>
+          </button>
+        </div>
         <div className={styles.base}>
           <a href="#projects">Projects ↓</a>
-          <button onClick={toggle}>For machines</button>
+          <a href="/for-machines.md" onClick={event => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            toggle();
+          }}>For agents</a>
         </div>
       </div>
     </section>

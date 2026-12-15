@@ -23,3 +23,68 @@
 @media (min-width: 1200px) {
   .homepage { --home-gutter: 32px; }
 }
+
+.paper {
+  position: relative;
+  z-index: 1;
+  background: white;
+  padding-bottom: var(--home-section-space);
+  border-radius: 0 0 24px 24px;
+}
+
+.footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 0;
+  margin-top: -24px;
+  padding: 24px var(--home-gutter) 0;
+  background: #101011;
+  color: #f7f5ef;
+  color-scheme: dark;
+  font-family: var(--font-ibm-plex-mono), monospace;
+  overflow: clip;
+}
+
+.footer:has([data-expanded="true"], :focus-visible) { position: relative; }
+@media (max-height: 580px), (prefers-reduced-motion: reduce) {
+  .footer { position: relative; }
+}
+
+.panorama {
+  isolation: isolate;
+  position: relative;
+  margin: clamp(24px, 3vw, 48px) calc(-1 * var(--home-gutter)) 0;
+  pointer-events: none;
+}
+
+.prague, .tram {
+  display: block;
+  width: 100%;
+  height: clamp(164px, 27vw, 244px);
+  image-rendering: pixelated;
+  mask-image: linear-gradient(transparent, #0009 12%, black 29%);
+}
+
+.tram {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.signature {
+  position: absolute;
+  z-index: 1;
+  /* The pavement occupies the last seven rows of the 104px scene. */
+  bottom: 0;
+  height: calc(100% * 7 / 104);
+  display: grid;
+  place-items: center end;
+  inset-inline: var(--home-gutter);
+  max-width: var(--home-content-width);
+  margin-inline: auto;
+  text-align: right;
+  font-size: calc(clamp(.625rem, .9vw, .75rem) - 1px);
+  line-height: 1;
+  color: #f2e7db;
+  text-shadow: 0 1px 3px #101011;
+}

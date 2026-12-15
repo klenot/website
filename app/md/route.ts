@@ -1,11 +1,17 @@
+import { getPostsFromNotion } from "@/lib/notion";
 import { markdownResponse } from "@/lib/markdown-response";
-import { absoluteUrl, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
+import { absoluteUrl, SITE_TITLE } from "@/lib/site";
 
 export async function GET() {
+  const projects = await getPostsFromNotion("project");
   const content = [
     `# ${SITE_TITLE}`,
     "",
-    `> ${SITE_DESCRIPTION}`,
+    "I’m Marek Klenotič. I run operations at Lasso and build software with AI agents.",
+    "",
+    "## Projects",
+    "",
+    ...projects.map(project => `- [${project.title}](${absoluteUrl(`/blog/${project.slug}.md`)}): ${project.description ?? ""}`),
     "",
     "## Navigation",
     "",
