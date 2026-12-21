@@ -1,13 +1,15 @@
 .board {
+  --dot-color: #97a7bf;
   position: relative;
   isolation: isolate;
   color: #141414;
-  background: radial-gradient(circle, #dce0e6 .75px, transparent .95px) center top / 24px 24px, #fff;
+  background: radial-gradient(circle, var(--dot-color) .75px, transparent .95px) center top / 24px 24px, #fff;
   border-bottom: 1px solid #e6e8ec;
   font-family: var(--font-ibm-plex-mono), monospace;
   padding-inline: var(--home-gutter);
 }
 .dots {
+  color: var(--dot-color);
   position: absolute;
   inset: 0;
   width: 100%;

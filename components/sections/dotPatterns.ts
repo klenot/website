@@ -1,8 +1,6 @@
 type Point = { x: number; y: number };
 type Pattern = (column: number, row: number) => Point;
 
-const grid: Pattern = (x, y) => ({ x, y });
-
 // Motifs use a unit square. Each repeats across the board at the grid's density.
 function tile(points: Point[]): Pattern {
   const side = Math.sqrt(points.length);
@@ -104,7 +102,6 @@ function tree() {
 }
 
 export const dotPatterns: Pattern[] = [
-  grid,
   triangle,
   (x, y) => ({ x: x + .8 * Math.sin(y / 3), y: y + 1.8 * Math.sin(x / 4 + y / 6) }),
   snowflake(),
