@@ -27,6 +27,7 @@ export type NotionBlock =
   | { type: "equation"; expression: string };
 
 export type BlogPost = {
+  tag: "project" | "blog";
   slug: string;
   icon: string;
   title: string;

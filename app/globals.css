@@ -39,116 +39,11 @@ body::-webkit-scrollbar,
   display: none;
 }
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   Blog Typography — Major Second (1.125) Scale
-   Base: 16px → 18 → 20.25 → 22.78 → 25.63 → 28.83 → 32.44
-
-   Spacing system (8px grid):
-   • Paragraph gap: 24px (1.5rem) — comfortable reading rhythm
-   • Heading top: 48px (3rem) — clear section break
-   • Heading bottom: 16px (1rem) — proximity binds to content
-   • Block elements: 32px (2rem) — distinct but not disruptive
-   • Divider: 48px (3rem) — major thematic break
-   ───────────────────────────────────────────────────────────────────────────── */
-
-.blog-content {
-  font-family: var(--font-ibm-plex-mono);
-  font-size: 1rem;
-  line-height: 1.75;
-  color: #1a1a1a;
+@media (prefers-reduced-motion: no-preference) {
+  html:has(section#projects) { scroll-behavior: smooth; }
 }
 
-/* ── Headings ────────────────────────────────────────────────────────────── */
-
-.blog-h1 {
-  font-size: 1.802rem;
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
-  color: #000;
-  margin-top: 3rem;
-  margin-bottom: 1rem;
-  scroll-margin-top: 5rem;
-}
-
-.blog-h2 {
-  font-size: 1.424rem;
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: -0.015em;
-  color: #000;
-  margin-top: 3rem;
-  margin-bottom: 0.75rem;
-  scroll-margin-top: 5rem;
-}
-
-.blog-h3 {
-  font-size: 1.266rem;
-  font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
-  color: #000;
-  margin-top: 2rem;
-  margin-bottom: 0.5rem;
-  scroll-margin-top: 5rem;
-}
-
-.blog-content > .blog-h1:first-child,
-.blog-content > .blog-h2:first-child,
-.blog-content > .blog-h3:first-child {
-  margin-top: 0;
-}
-
-/* Heading immediately after heading — collapse redundant top spacing */
-.blog-h2 + .blog-h3 {
-  margin-top: 1.25rem;
-}
-
-/* ── Paragraph ───────────────────────────────────────────────────────────── */
-
-.blog-paragraph {
-  font-size: 1rem;
-  line-height: 1.75;
-  color: #1a1a1a;
-  margin-top: 0;
-  margin-bottom: 1.5rem;
-}
-
-.blog-paragraph:last-child {
-  margin-bottom: 0;
-}
-
-/* ── Block-level elements (code, image, table, bookmark, callout, quote) ── */
-
-.blog-block-spacing {
-  margin-top: 2rem;
-  margin-bottom: 2rem;
-}
-
-/* ── Code blocks (Shiki / diagram) ─────────────────────────────────────────── */
-
-.code-block .shiki {
-  background-color: #1a1b26 !important;
-}
-
-.code-block .shiki code {
-  display: block;
-  font-family: var(--font-ibm-plex-mono);
-}
-
-/* ── Lists ────────────────────────────────────────────────────────────────── */
-
-.blog-list-spacing {
-  margin-top: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-/* ── Divider ──────────────────────────────────────────────────────────────── */
-
-.blog-divider {
-  margin-top: 3rem;
-  margin-bottom: 3rem;
-}
+section#projects { scroll-margin-top: 1.5rem; }
 
 /* ─────────────────────────────────────────────────────────────────────────────
    Machines View — terminal-like markdown display

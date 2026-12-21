@@ -1,0 +1,112 @@
+/* Material 3 Body Large. Keep the reading measure independent of the viewport. */
+.article {
+  --primary: #075ab7;
+  --secondary: #44474e;
+  --outline: #c4c6cf;
+  width: 100%;
+  max-width: 40rem;
+  color: #1a1b20;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  letter-spacing: .03125rem;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.article nav, .article footer {
+  display: flex;
+  gap: 8px;
+}
+
+.article nav a, .article footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  border-radius: 24px;
+  padding-inline: 16px;
+  color: var(--primary);
+  font-size: .875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  letter-spacing: .00625rem;
+}
+
+.article nav a:first-child, .article footer a { margin-left: -16px; }
+.article nav a:hover, .article footer a:hover { background: #075ab714; }
+.article :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+.article header {
+  margin-block: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--outline);
+}
+
+.article footer {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--outline);
+}
+
+.category {
+  color: var(--primary);
+  font-size: .75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.meta {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--secondary);
+}
+
+.meta, .article figcaption, .article table {
+  font-size: .875rem;
+  line-height: 1.25rem;
+  letter-spacing: .015625rem;
+}
+
+.summary { margin-top: 16px; color: var(--secondary); }
+
+/* Display Small, Headline Medium, Headline Small and Title Large. */
+.article :is(h1, h2, h3, h4) {
+  letter-spacing: normal;
+  font-weight: 400;
+  text-wrap: balance;
+  scroll-margin-top: 32px;
+}
+
+.article h1 { font-size: 2.25rem; line-height: 2.75rem; }
+.article h2 { font-size: 1.75rem; line-height: 2.25rem; }
+.article h3 { font-size: 1.5rem; line-height: 2rem; }
+.article h4 { font-size: 1.375rem; line-height: 1.75rem; }
+
+@media (max-width: 599px) {
+  .article header { margin-block: 24px; padding-bottom: 24px; }
+  .article h1 { font-size: 2rem; line-height: 2.5rem; }
+}
+
+.prose > * + * { margin-top: 16px; }
+.prose > :is(figure, aside, blockquote, a, div) { margin-block: 24px; }
+.prose > hr { margin-block: 32px; border-color: var(--outline); }
+.prose > :is(h2, h3, h4) { margin-top: 40px; }
+.prose > :is(h2, h3, h4) + :is(h2, h3, h4) { margin-top: 16px; }
+.prose > :first-child { margin-top: 0; }
+.prose > :last-child { margin-bottom: 0; }
+.prose li + li, .prose li > :is(ul, ol) { margin-top: 8px; }
+.prose p:empty { display: none; }
+.prose figcaption { margin-top: 8px; color: var(--secondary); }
+.prose a { color: var(--primary); text-underline-offset: 3px; }
+.prose a:hover { text-decoration: underline; }
+
+.prose blockquote {
+  border-inline-start: 4px solid var(--primary);
+  padding: 8px 16px;
+  color: var(--secondary);
+}
+
+.prose :global(.shiki) { background-color: #1a1b26 !important; }
+.prose pre code { display: block; font-family: var(--font-ibm-plex-mono), monospace; }

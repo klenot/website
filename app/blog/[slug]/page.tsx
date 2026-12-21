@@ -80,7 +80,7 @@ export default async function BlogPostPage({
   const { slug } = await params;
 
   return (
-    <main className="flex min-h-dvh flex-col items-center bg-white px-4 pb-24 pt-16">
+    <main className="flex min-h-dvh flex-col items-center bg-white px-4 pb-12 pt-4 sm:px-6 sm:pb-16 sm:pt-8">
       <Suspense fallback={<BlogPostSkeleton />}>
         <BlogPostArticle slug={slug} />
       </Suspense>

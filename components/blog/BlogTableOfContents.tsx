@@ -17,7 +17,7 @@ function discoverHeadings(): TocHeading[] {
   const root = document.querySelector(".blog-content");
   if (!root) return EMPTY_HEADINGS;
 
-  return Array.from(root.querySelectorAll<HTMLElement>("h1, h2, h3"))
+  return Array.from(root.querySelectorAll<HTMLElement>("h2, h3, h4"))
     .map((el, index) => {
       if (!el.id) el.id = `heading-${index}`;
       return { id: el.id, text: el.textContent?.trim() ?? "" };
@@ -147,7 +147,8 @@ export default function BlogTableOfContents({ headings: initialHeadings }: Props
   const positions = useHeadingPositions(headings);
 
   const scrollTo = useCallback((id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById(id)?.scrollIntoView({ behavior: reduced ? "instant" : "smooth", block: "start" });
   }, []);
 
   if (!isClient || headings.length === 0) return null;
@@ -168,11 +169,11 @@ export default function BlogTableOfContents({ headings: initialHeadings }: Props
               type="button"
               onClick={() => scrollTo(heading.id)}
               style={{ top: `${top}%` }}
-              className="group pointer-events-auto absolute left-0 flex -translate-y-1/2 cursor-pointer items-center pl-5 text-left"
+              className="group pointer-events-auto absolute left-0 flex size-12 -translate-y-1/2 cursor-pointer items-center justify-center text-left"
               aria-label={`Jump to ${heading.text}`}
             >
               <span className="block h-0.5 w-4 shrink-0 bg-black/10 transition-all duration-200 group-hover:w-6 group-hover:bg-black/40" />
-              <span className="ml-3 whitespace-nowrap rounded-sm bg-white px-2 py-1 font-mono text-[11px] text-black/90 opacity-0 shadow-sm transition-opacity duration-150 group-hover:opacity-100">
+              <span className="pointer-events-none absolute left-12 w-max max-w-xs rounded bg-white px-3 py-2 font-mono text-sm text-black/90 opacity-0 shadow-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                 {heading.text}
               </span>
             </button>

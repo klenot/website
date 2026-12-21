@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import styles from "./Article.module.css";
 import type { NotionBlock, RichText } from "@/data/notion-types";
 
 function RichTextRenderer({ segments }: { segments: RichText[] }) {
@@ -12,13 +13,13 @@ function RichTextRenderer({ segments }: { segments: RichText[] }) {
 
         if (segment.code) {
           node = (
-            <code className="rounded bg-black/5 px-[0.4em] py-[0.15em] text-[0.875em] font-mono text-black">
+            <code className="rounded bg-black/5 px-1 text-sm font-mono text-black">
               {node}
             </code>
           );
         }
         if (segment.bold)
-          node = <strong className="font-semibold">{node}</strong>;
+          node = <strong className="font-bold">{node}</strong>;
         if (segment.italic) node = <em>{node}</em>;
         if (segment.strikethrough) node = <s>{node}</s>;
         if (segment.underline) node = <u>{node}</u>;
@@ -26,7 +27,7 @@ function RichTextRenderer({ segments }: { segments: RichText[] }) {
           node = (
             <a
               href={segment.link}
-              className="underline decoration-black/30 underline-offset-2 transition-colors hover:decoration-blue-500 hover:text-blue-600"
+              className="underline"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -49,13 +50,13 @@ function HighlightedCode({
   caption?: string;
 }) {
   return (
-    <figure className="blog-block-spacing">
+    <figure>
       <div
-        className="code-block overflow-x-auto rounded-md border border-white/10 text-[0.8125rem] leading-[1.7] font-mono shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] [&_pre]:p-[1.25em] [&_pre]:m-0 [&_pre]:bg-[#1a1b26]! [&_pre]:border-0 [&_code]:text-[0.8125rem] [&_code]:leading-[1.7] [&_.line]:block"
+        className="code-block overflow-x-auto rounded-xl border border-white/10 text-sm leading-5 font-mono shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] [&_pre]:p-4 [&_pre]:m-0 [&_pre]:bg-[#1a1b26]! [&_pre]:border-0 [&_code]:text-sm [&_code]:leading-5 [&_.line]:block"
         dangerouslySetInnerHTML={{ __html: html }}
       />
       {caption && (
-        <figcaption className="mt-2.5 text-[0.8125rem] font-mono text-black/70 leading-normal">
+        <figcaption>
           {caption}
         </figcaption>
       )}
@@ -65,14 +66,14 @@ function HighlightedCode({
 
 function PlainCode({ text, caption }: { text: string; caption?: string }) {
   return (
-    <figure className="blog-block-spacing">
-      <pre className="overflow-x-auto rounded-md border border-white/10 bg-[#1a1b26] p-[1.25em] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
-        <code className="block text-[0.8125rem] leading-[1.7] font-mono text-[#c0caf5]">
+    <figure>
+      <pre className="overflow-x-auto rounded-xl border border-white/10 bg-[#1a1b26] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+        <code className="block text-sm leading-5 font-mono text-[#c0caf5]">
           {text}
         </code>
       </pre>
       {caption && (
-        <figcaption className="mt-2.5 text-[0.8125rem] font-mono text-black/70 leading-normal">
+        <figcaption>
           {caption}
         </figcaption>
       )}
@@ -84,8 +85,8 @@ function ImageBlock({ url, caption }: { url: string; caption?: string }) {
   const [loaded, setLoaded] = useState(false);
 
   return (
-    <figure className="blog-block-spacing">
-      <div className="relative overflow-hidden rounded-md border border-black/10">
+    <figure>
+      <div className="relative overflow-hidden rounded-xl border border-black/10">
         <div
           aria-hidden
           className={`absolute inset-0 animate-pulse bg-black/6 transition-opacity duration-300 ${
@@ -106,7 +107,7 @@ function ImageBlock({ url, caption }: { url: string; caption?: string }) {
         />
       </div>
       {caption && (
-        <figcaption className="mt-2.5 text-[0.8125rem] font-mono text-black/70 leading-normal">
+        <figcaption>
           {caption}
         </figcaption>
       )}
@@ -119,14 +120,14 @@ function TableBlock({ rows }: { rows: string[][] }) {
   const [header, ...body] = rows;
 
   return (
-    <div className="blog-block-spacing overflow-x-auto">
-      <table className="w-full border-collapse text-[0.875rem] font-mono">
+    <div className="overflow-x-auto">
+      <table className="w-full border-collapse">
         <thead>
           <tr>
             {header.map((cell, i) => (
               <th
                 key={i}
-                className="border-b border-black/15 px-[1em] py-[0.6em] text-left font-semibold text-black"
+                className="border-b border-black/15 px-4 py-3 text-left font-medium text-black"
               >
                 {cell}
               </th>
@@ -139,7 +140,7 @@ function TableBlock({ rows }: { rows: string[][] }) {
               {row.map((cell, ci) => (
                 <td
                   key={ci}
-                  className="border-b border-black/[0.07] px-[1em] py-[0.6em] text-[#1a1a1a]"
+                  className="border-b border-black/[0.07] px-4 py-3 text-[#1a1a1a]"
                 >
                   {cell}
                 </td>
@@ -167,17 +168,17 @@ function ToggleBlock({
 
   return (
     <details
-      className="blog-list-spacing group"
+      className="group"
       open={open}
       onToggle={(e) => setOpen((e.target as HTMLDetailsElement).open)}
     >
-      <summary className="cursor-pointer list-none text-[1rem] leading-[1.75] font-medium text-black select-none [-webkit-tap-highlight-color:transparent]">
-        <span className="mr-[0.4em] inline-block transition-transform duration-200 group-open:rotate-90">
+      <summary className="cursor-pointer list-none font-medium select-none [-webkit-tap-highlight-color:transparent]">
+        <span className="mr-2 inline-block transition-transform duration-200 group-open:rotate-90">
           ▸
         </span>
         <RichTextRenderer segments={text} />
       </summary>
-      <div className="mt-3 pl-[1.25em] border-l-2 border-black/10">
+      <div className="mt-4 pl-4 border-l-2 border-black/10">
         <BlockRenderer
           blocks={blocks}
           codeHtmlMap={codeHtmlMap}
@@ -218,9 +219,9 @@ function BlockRenderer({
       elements.push(
         <Tag
           key={`list-${i}`}
-          className={`blog-list-spacing ml-[1.25em] pl-[0.35em] ${
+          className={`pl-6 ${
             listType === "numbered_list_item" ? "list-decimal" : "list-disc"
-          } list-outside marker:text-black [&>li+li]:mt-[0.35em]`}
+          } list-outside`}
         >
           {items.map((item, j) => {
             const childBlocks =
@@ -230,10 +231,7 @@ function BlockRenderer({
                 : undefined;
 
             return (
-              <li
-                key={j}
-                className="text-[1rem] leading-[1.75] font-mono text-[#1a1a1a]"
-              >
+              <li key={j}>
                 {"text" in item && (
                   <RichTextRenderer segments={item.text as RichText[]} />
                 )}
@@ -261,23 +259,19 @@ function BlockRenderer({
       elements.push(
         <ul
           key={`todo-${i}`}
-          className="blog-list-spacing flex flex-col gap-[0.4em]"
+          className="flex flex-col"
         >
           {items.map((item, j) => {
             if (item.type !== "to_do") return null;
             return (
-              <li key={j} className="flex items-center gap-[0.5em]">
+              <li key={j} className="flex items-center gap-2">
                 <span
                   className={`h-[0.5em] w-[0.5em] shrink-0 rounded-full border border-black ${
                     item.checked ? "bg-black" : ""
                   }`}
                 />
                 <span
-                  className={`text-[1rem] leading-[1.75] font-mono ${
-                    item.checked
-                      ? "text-black/50 line-through"
-                      : "text-[#1a1a1a]"
-                  }`}
+                  className={item.checked ? "text-black/70 line-through" : undefined}
                 >
                   <RichTextRenderer segments={item.text} />
                 </span>
@@ -292,43 +286,40 @@ function BlockRenderer({
     switch (block.type) {
       case "heading_1":
         elements.push(
-          <h1
-            key={i}
-            id={headingIdMap[i] ?? `heading-${i}`}
-            className="blog-h1"
-          >
-            <RichTextRenderer segments={block.text} />
-          </h1>,
-        );
-        break;
-
-      case "heading_2":
-        elements.push(
           <h2
             key={i}
             id={headingIdMap[i] ?? `heading-${i}`}
-            className="blog-h2"
           >
             <RichTextRenderer segments={block.text} />
           </h2>,
         );
         break;
 
-      case "heading_3":
+      case "heading_2":
         elements.push(
           <h3
             key={i}
             id={headingIdMap[i] ?? `heading-${i}`}
-            className="blog-h3"
           >
             <RichTextRenderer segments={block.text} />
           </h3>,
         );
         break;
 
+      case "heading_3":
+        elements.push(
+          <h4
+            key={i}
+            id={headingIdMap[i] ?? `heading-${i}`}
+          >
+            <RichTextRenderer segments={block.text} />
+          </h4>,
+        );
+        break;
+
       case "paragraph":
         elements.push(
-          <p key={i} className="blog-paragraph">
+          <p key={i}>
             <RichTextRenderer segments={block.text} />
           </p>,
         );
@@ -336,10 +327,7 @@ function BlockRenderer({
 
       case "quote":
         elements.push(
-          <blockquote
-            key={i}
-            className="blog-block-spacing border-l-[3px] border-black pl-[1em] text-[1rem] leading-[1.75] font-mono text-[#1a1a1a]"
-          >
+          <blockquote key={i}>
             <RichTextRenderer segments={block.text} />
           </blockquote>,
         );
@@ -349,12 +337,12 @@ function BlockRenderer({
         elements.push(
           <aside
             key={i}
-            className="blog-block-spacing flex gap-[0.75em] rounded-md bg-[#fafafa] border border-black/10 px-[1em] py-[1em]"
+            className="flex gap-4 rounded-xl bg-[#f0f3fa] p-4"
           >
-            <span className="text-[1.125rem] leading-none mt-[0.2em] shrink-0">
+            <span className="shrink-0">
               {block.icon}
             </span>
-            <p className="text-[0.9375rem] leading-[1.7] font-mono text-[#1a1a1a]">
+            <p>
               <RichTextRenderer segments={block.text} />
             </p>
           </aside>,
@@ -363,7 +351,7 @@ function BlockRenderer({
 
       case "divider":
         elements.push(
-          <hr key={i} className="blog-divider border-none h-px bg-black/10" />,
+          <hr key={i} />,
         );
         break;
 
@@ -396,13 +384,13 @@ function BlockRenderer({
             href={block.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="blog-block-spacing flex items-center gap-[0.75em] rounded-md border border-black/10 px-[1em] py-[0.75em] transition-colors hover:border-black/25 hover:bg-[#fafafa]"
+            className="flex min-h-12 items-center gap-4 rounded-xl border border-black/15 px-4 py-3 transition-colors hover:border-black/25 hover:bg-[#fafafa]"
           >
-            <span className="text-[0.8125rem] font-mono text-black truncate">
+            <span className="text-sm truncate">
               {block.url}
             </span>
             {block.caption && (
-              <span className="ml-auto text-[0.8125rem] font-mono text-black/70 shrink-0">
+              <span className="ml-auto text-sm text-black/70">
                 {block.caption}
               </span>
             )}
@@ -418,7 +406,7 @@ function BlockRenderer({
         elements.push(
           <div
             key={i}
-            className="blog-block-spacing text-center text-[1.125rem] font-mono text-black py-[0.5em]"
+            className="overflow-x-auto text-center font-mono py-2"
           >
             {block.expression}
           </div>,
@@ -457,7 +445,7 @@ export default function NotionRenderer({
   headingIdMap?: Record<number, string>;
 }) {
   return (
-    <div className="blog-content">
+    <div className={`blog-content ${styles.prose}`}>
       <BlockRenderer
         blocks={blocks}
         codeHtmlMap={codeHtmlMap}

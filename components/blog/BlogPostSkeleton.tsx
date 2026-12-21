@@ -7,7 +7,7 @@ export default function BlogPostSkeleton() {
       aria-label="Loading blog post"
       className="flex w-full max-w-[640px] flex-col"
     >
-      <p className="mb-10 font-mono text-[0.8125rem] text-black/60">Loading post…</p>
+      <p className="mb-6 font-mono text-sm text-black/60">Loading post…</p>
       <div className="min-h-[72dvh] animate-pulse">
         <div className={`mb-16 h-4 w-28 ${skeletonBarClass}`} />
 

@@ -211,12 +211,14 @@ function extractPageMeta(page: PageObjectResponse) {
   const iconRaw = page.icon;
   const icon = iconRaw?.type === "emoji" ? iconRaw.emoji : "📝";
 
+  const tag: BlogPost["tag"] = placement === "Projects" ? "project" : "blog";
   return {
     title,
     description,
     category,
     published,
     placement,
+    tag,
     date,
     slug,
     icon,
@@ -427,9 +429,7 @@ export async function getPostsFromNotion(
       category: meta.category,
       date: meta.date,
       updatedAt: meta.updatedAt,
-      tag: (meta.placement.toLowerCase() === "projects" ? "project" : "blog") as
-        | "blog"
-        | "project",
+      tag: meta.tag,
       coverImage: meta.coverImage,
     };
   });
@@ -456,6 +456,7 @@ async function fetchBlogPostBySlug(slug: string): Promise<BlogPost | null> {
     description: meta.description,
     category: meta.category,
     date: meta.date,
+    tag: meta.tag,
     readingTime: estimateReadingTime(blocks),
     coverImage: meta.coverImage,
     metaTitle: meta.metaTitle,
@@ -519,6 +520,7 @@ async function fetchDraftBlogPostBySlug(slug: string): Promise<BlogPost | null> 
     description: meta.description,
     category: meta.category,
     date: meta.date,
+    tag: meta.tag,
     readingTime: estimateReadingTime(blocks),
     coverImage: meta.coverImage,
     metaTitle: meta.metaTitle,

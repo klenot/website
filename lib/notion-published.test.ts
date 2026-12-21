@@ -44,7 +44,8 @@ it("lists published projects across pages and resolves the new card's slug and m
   expect((await getPostsFromNotion("blog")).map(p => p.slug)).toEqual(["news"]);
   const { slug, title } = projects[1];
   expect(await getBlogPostMetaBySlug(slug)).toMatchObject({ slug, title });
-  expect(await getBlogPostBySlug(slug)).toMatchObject({ slug, title });
+  expect(await getBlogPostBySlug(slug)).toMatchObject({ slug, title, tag: "project" });
+  expect(await getBlogPostBySlug("news")).toMatchObject({ tag: "blog" });
   expect(await getBlogPostBySlug("missing")).toBeNull();
-  expect(blocks).toHaveBeenCalledTimes(1);
+  expect(blocks).toHaveBeenCalledTimes(2);
 });

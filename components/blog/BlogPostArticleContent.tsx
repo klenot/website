@@ -1,22 +1,25 @@
 import Link from "next/link";
-import type { BlogPost, NotionBlock } from "@/data/notion-types";
+import type { BlogPost } from "@/data/notion-types";
 import NotionRenderer from "@/components/blog/NotionRenderer";
 import { blogPostSummary } from "@/lib/seo";
+import styles from "./Article.module.css";
 
 type BlogPostArticleContentProps = {
-  post: Pick<
-    BlogPost,
-    | "title"
-    | "description"
-    | "metaDescription"
-    | "category"
-    | "date"
-    | "readingTime"
-    | "blocks"
-  >;
+  post: BlogPost;
   codeHtmlMap: Record<number, string>;
   headingIdMap: Record<number, string>;
 };
+
+function BackLink({ home }: { home: boolean }) {
+  return (
+    <Link href={home ? "/" : "/blog"}>
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20 12v1H7.83l5.59 5.59L12 20l-8-8 8-8 1.42 1.41L7.83 11H20z" />
+      </svg>
+      {home ? "Home" : "All posts"}
+    </Link>
+  );
+}
 
 export default function BlogPostArticleContent({
   post,
@@ -24,39 +27,26 @@ export default function BlogPostArticleContent({
   headingIdMap,
 }: BlogPostArticleContentProps) {
   const summary = blogPostSummary(post);
+  const isProject = post.tag === "project";
 
   return (
-    <article className="flex w-full max-w-[640px] flex-col">
-      <nav
-        aria-label="Blog post navigation"
-        className="mb-16 self-start font-mono text-[0.8125rem] text-black"
-      >
-        <Link href="/blog" className="transition-colors hover:text-blue-600">
-          ← blog
-        </Link>
-        <span className="text-black/40"> / </span>
-        <Link href="/" className="transition-colors hover:text-blue-600">
-          home
-        </Link>
+    <article className={`font-mono ${styles.article}`}>
+      <nav aria-label={isProject ? "Project navigation" : "Blog post navigation"}>
+        <BackLink home={isProject} />
+        {!isProject && <Link href="/">Home</Link>}
       </nav>
 
-      <header className="mb-16">
-        <span className="mb-2 block font-mono text-[0.6875rem] uppercase tracking-wider text-black">
-          {post.category}
-        </span>
-        <div className="mb-4 flex items-center gap-2 font-mono text-[0.8125rem] text-black/70">
+      <header>
+        {post.category && (
+          <p className={styles.category}>{post.category.replace(/\s*\|\s*/g, " · ")}</p>
+        )}
+        <h1>{post.title}</h1>
+        <div className={styles.meta}>
           <time>{post.date}</time>
-          <span>·</span>
+          <span aria-hidden="true">·</span>
           <span>{post.readingTime}</span>
         </div>
-        <h1 className="mb-4 font-mono text-[1.802rem] font-bold leading-[1.3] tracking-[-0.02em] text-black">
-          {post.title}
-        </h1>
-        {summary ? (
-          <p className="font-mono text-base font-light leading-relaxed text-black/70">
-            {summary}
-          </p>
-        ) : null}
+        {summary && <p className={styles.summary}>{summary}</p>}
       </header>
 
       <NotionRenderer
@@ -65,12 +55,9 @@ export default function BlogPostArticleContent({
         headingIdMap={headingIdMap}
       />
 
-      <Link
-        href="/blog"
-        className="mt-24 self-start font-mono text-[0.8125rem] text-black transition-colors hover:text-blue-600"
-      >
-        ← back to all posts
-      </Link>
+      <footer>
+        <BackLink home={isProject} />
+      </footer>
     </article>
   );
 }
