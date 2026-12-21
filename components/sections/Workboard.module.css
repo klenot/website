@@ -17,6 +17,10 @@
   pointer-events: none;
   z-index: -1;
 }
+.dots + .sheet .selection { background: rgb(255 255 255 / 45%); }
+.dots + .sheet :is(.review, .next, a) {
+  text-shadow: 0 0 2px white, 0 0 5px white, 0 0 8px white;
+}
 .sheet {
   max-width: var(--home-content-width);
   margin: auto;
