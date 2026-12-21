@@ -1,7 +1,7 @@
 "use client";
 
 import TypeLayer from "./TypeLayer";
-import Image from "next/image";
+import WorkboardDots from "./WorkboardDots";
 import { useEffect, useRef, useState } from "react";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useViewMode } from "@/hooks/useViewMode";
@@ -61,10 +61,13 @@ export default function Workboard() {
 
   return (
     <section className={styles.board} aria-label="Introduction">
+      {step > 0 && <WorkboardDots step={step} reduced={reduced} />}
       <div className={styles.sheet}>
-        <header className={styles.header}>
-          <Image src="/favicon.ico" alt="Marek Klenotič" width={40} height={40} unoptimized />
-        </header>
+        <a className={styles.agents} href="/for-machines.md" onClick={event => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          toggle();
+        }}>For agents</a>
         <div className={styles.intro}>
           <h1 className={styles.headline}>
             <TypeLayer onNext={next}>
@@ -90,14 +93,7 @@ export default function Workboard() {
             </svg>
           </button>
         </div>
-        <div className={styles.base}>
-          <a href="#projects">Projects ↓</a>
-          <a href="/for-machines.md" onClick={event => {
-            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-            event.preventDefault();
-            toggle();
-          }}>For agents</a>
-        </div>
+        <a href="#projects">Projects ↓</a>
       </div>
     </section>
   );
