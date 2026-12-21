@@ -1,7 +1,7 @@
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { withRetry } from "@/lib/retry";
-import { Client } from "@notionhq/client";
+import { Client, collectPaginatedAPI, isFullPage } from "@notionhq/client";
 import { APIResponseError } from "@notionhq/client/build/src/errors";
 import type {
   PageObjectResponse,
@@ -12,7 +12,7 @@ import type { Post } from "@/data/types";
 import type { BlogPost, NotionBlock, RichText } from "@/data/notion-types";
 
 // Notion file URLs expire after ~1h; keep cache under that so signed covers stay valid.
-const REVALIDATE_SECONDS = 1800;
+const BLOCK_REVALIDATE_SECONDS = 1800;
 
 function isNotionConfigured() {
   return Boolean(process.env.NOTION_API_KEY && process.env.NOTION_DATABASE_ID);
@@ -355,45 +355,23 @@ async function transformBlocks(blocks: BlockObjectResponse[]): Promise<NotionBlo
   return results.filter((block): block is NotionBlock => block !== null);
 }
 
-async function queryPublishedPages(
-  placement?: "blog" | "project",
-): Promise<PageObjectResponse[]> {
-  const notion = getNotionClient();
-  const placementValue =
-    placement === "project" ? "Projects" : placement === "blog" ? "Blog" : undefined;
-
-  const filter: Record<string, unknown> = {
-    and: [
-      {
-        property: "published",
-        select: { equals: "Published" },
-      },
-      ...(placementValue
-        ? [{ property: "placement", select: { equals: placementValue } }]
-        : []),
-    ],
-  };
-
-  const resp = await notion.dataSources.query({
-    data_source_id: getDataSourceId(),
-    filter: filter as never,
-    sorts: [{ property: "date", direction: "descending" }],
-  });
-
-  return resp.results as PageObjectResponse[];
-}
-
+// Cards and slug lookups share one published index so a new card can open immediately.
 const getPublishedPagesCached = unstable_cache(
-  async (placement: "blog" | "project" | "all") =>
-    withNotion("getPublishedPages", [], () =>
-      queryPublishedPages(placement === "all" ? undefined : placement),
-    ),
-  ["notion-published-pages"],
-  { revalidate: REVALIDATE_SECONDS, tags: ["notion-posts"] },
+  async () => withNotion("getPublishedPages", [], async () => {
+    const notion = getNotionClient();
+    const pages = await collectPaginatedAPI(notion.dataSources.query, {
+      data_source_id: getDataSourceId(),
+      filter: { property: "published", select: { equals: "Published" } },
+      sorts: [{ property: "date", direction: "descending" }],
+    });
+    return pages.filter(isFullPage);
+  }),
+  ["notion-published-index"],
+  { revalidate: 60, tags: ["notion-posts"] },
 );
 
 async function findPublishedPageBySlug(slug: string): Promise<PageObjectResponse | null> {
-  const pages = await getPublishedPagesCached("all");
+  const pages = await getPublishedPagesCached();
   const targetSlug = normalizeSlug(slug);
   return pages.find((page) => extractPageMeta(page).slug === targetSlug) ?? null;
 }
@@ -431,13 +409,15 @@ const getDraftPageBySlug = cache(async (slug: string): Promise<PageObjectRespons
   return withNotion("getDraftPageBySlug", null, () => queryDraftPageBySlug(slug));
 });
 
-async function fetchPostsFromNotion(
+export async function getPostsFromNotion(
   placement?: "blog" | "project",
 ): Promise<Post[]> {
-  const pages = await getPublishedPagesCached(placement ?? "all");
+  const pages = await getPublishedPagesCached();
+  const placementValue = placement === "project" ? "Projects" : placement === "blog" ? "Blog" : undefined;
+  const entries = pages.map(extractPageMeta);
+  const matching = placementValue ? entries.filter(meta => meta.placement === placementValue) : entries;
 
-  return pages.map((page) => {
-    const meta = extractPageMeta(page);
+  return matching.map((meta) => {
     return {
       slug: meta.slug,
       icon: meta.icon,
@@ -455,28 +435,19 @@ async function fetchPostsFromNotion(
   });
 }
 
-const getPostsFromNotionCached = unstable_cache(
-  async (placement: "blog" | "project" | "all") =>
-    withNotion("getPostsFromNotion", [], () =>
-      fetchPostsFromNotion(placement === "all" ? undefined : placement),
-    ),
-  ["notion-posts-list"],
-  { revalidate: REVALIDATE_SECONDS, tags: ["notion-posts"] },
+// Cache expensive block reads separately, never a missing slug.
+const getPublishedBlocks = unstable_cache(
+  async (id: string) => transformBlocks(await fetchBlockChildren(id)),
+  ["notion-published-blocks"],
+  { revalidate: BLOCK_REVALIDATE_SECONDS, tags: ["notion-posts"] },
 );
-
-export async function getPostsFromNotion(
-  placement?: "blog" | "project",
-): Promise<Post[]> {
-  return getPostsFromNotionCached(placement ?? "all");
-}
 
 async function fetchBlogPostBySlug(slug: string): Promise<BlogPost | null> {
   const page = await findPublishedPageBySlug(slug);
   if (!page) return null;
 
   const meta = extractPageMeta(page);
-  const rawBlocks = await fetchBlockChildren(page.id);
-  const blocks = await transformBlocks(rawBlocks);
+  const blocks = await getPublishedBlocks(page.id);
 
   return {
     slug: meta.slug,
@@ -493,16 +464,9 @@ async function fetchBlogPostBySlug(slug: string): Promise<BlogPost | null> {
   };
 }
 
-const getBlogPostBySlugCached = unstable_cache(
-  async (slug: string) =>
-    withNotion("getBlogPostBySlug", null, () => fetchBlogPostBySlug(slug)),
-  ["notion-blog-post"],
-  { revalidate: REVALIDATE_SECONDS, tags: ["notion-posts"] },
+export const getBlogPostBySlug = cache((slug: string) =>
+  withNotion("getBlogPostBySlug", null, () => fetchBlogPostBySlug(slug)),
 );
-
-export const getBlogPostBySlug = cache(async (slug: string): Promise<BlogPost | null> => {
-  return getBlogPostBySlugCached(slug);
-});
 
 export type BlogPostMeta = Pick<
   BlogPost,
@@ -533,17 +497,8 @@ async function fetchBlogPostMetaBySlug(slug: string): Promise<BlogPostMeta | nul
   };
 }
 
-const getBlogPostMetaBySlugCached = unstable_cache(
-  async (slug: string) =>
-    withNotion("getBlogPostMetaBySlug", null, () => fetchBlogPostMetaBySlug(slug)),
-  ["notion-blog-post-meta"],
-  { revalidate: REVALIDATE_SECONDS, tags: ["notion-posts"] },
-);
-
-export const getBlogPostMetaBySlug = cache(
-  async (slug: string): Promise<BlogPostMeta | null> => {
-    return getBlogPostMetaBySlugCached(slug);
-  },
+export const getBlogPostMetaBySlug = cache((slug: string) =>
+  withNotion("getBlogPostMetaBySlug", null, () => fetchBlogPostMetaBySlug(slug)),
 );
 
 async function fetchDraftBlogPostBySlug(slug: string): Promise<BlogPost | null> {
