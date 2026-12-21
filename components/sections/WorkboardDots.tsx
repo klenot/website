@@ -18,7 +18,9 @@ export default function WorkboardDots({ step, reduced }: { step: number; reduced
     const surface = canvas.current;
     const ctx = surface?.getContext("2d");
     if (!surface || !ctx) return;
-    const pattern = dotPatterns[step % dotPatterns.length];
+    const dotColor = getComputedStyle(surface).color;
+    // Step zero uses the CSS grid only. Subsequent takes loop through the motifs.
+    const pattern = dotPatterns[(step - 1) % dotPatterns.length];
     const start = performance.now();
     let frame = 0;
     let width = 0;
@@ -59,7 +61,7 @@ export default function WorkboardDots({ step, reduced }: { step: number; reduced
         const progress = reduced ? 1 : smoothstep((now - start) / duration);
         ctx.fillStyle = "#fff";
         ctx.fillRect(0, 0, width, height);
-        ctx.fillStyle = "#dce0e6";
+        ctx.fillStyle = dotColor;
         ctx.beginPath();
         for (const dot of dots) {
           dot.x = dot.fromX + (dot.toX - dot.fromX) * progress;
