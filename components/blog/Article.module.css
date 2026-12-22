@@ -33,7 +33,7 @@
 }
 
 .article nav a:first-child, .article footer a { margin-left: -16px; }
-.article nav a:hover, .article footer a:hover { background: #075ab714; }
+.article nav a:hover, .article footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .article :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
 .article header {

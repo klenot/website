@@ -51,6 +51,19 @@ function Rewrite({ text, speed, animate }: { text: string; speed: number; animat
 }
 
 export default function Workboard() {
+  const board = useRef<HTMLElement>(null);
+
+  // Let tall introductions scroll fully into view before pinning them.
+  useEffect(() => {
+    const element = board.current;
+    if (!element) return;
+    const observer = new ResizeObserver(([entry]) => {
+      element.style.setProperty("--board-height", `${entry.contentRect.height}px`);
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
   const [step, setStep] = useState(0);
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
   const { toggle } = useViewMode();
@@ -60,7 +73,7 @@ export default function Workboard() {
   const next = () => setStep(value => value + 1);
 
   return (
-    <section className={styles.board} aria-label="Introduction">
+    <section ref={board} className={styles.board} aria-label="Introduction">
       {step > 0 && <WorkboardDots step={step} reduced={reduced} />}
       <div className={styles.sheet}>
         <a className={styles.agents} href="/for-machines.md" onClick={event => {

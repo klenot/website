@@ -5,10 +5,14 @@
 }
 
 .sections {
+  position: relative;
+  background: white;
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -8px 24px rgb(16 16 17 / 7%), 0 -1px #e6e8ec;
   display: flex;
   flex-direction: column;
   gap: var(--home-section-space);
-  padding-top: var(--home-section-space);
+  padding-block: var(--home-section-space);
 }
 
 .sections:empty { display: none; }
@@ -28,7 +32,7 @@
   position: relative;
   z-index: 1;
   background: white;
-  padding-bottom: var(--home-section-space);
+  overflow: clip;
   border-radius: 0 0 24px 24px;
 }
 

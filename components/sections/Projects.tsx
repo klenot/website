@@ -4,7 +4,6 @@ import styles from "./HomeSection.module.css";
 
 export default async function Projects() {
   const projects = await getPostsFromNotion("project");
-  const solo = projects.length === 1;
   if (projects.length === 0) return null;
 
   return (
@@ -21,7 +20,6 @@ export default async function Projects() {
               headline={project.title}
               description={project.description}
               coverImage={project.coverImage}
-              fullWidthMobile={solo}
             />
           ))}
 

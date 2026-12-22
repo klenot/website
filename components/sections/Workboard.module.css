@@ -4,9 +4,14 @@
   isolation: isolate;
   color: #141414;
   background: radial-gradient(circle, var(--dot-color) .75px, transparent .95px) center top / 24px 24px, #fff;
-  border-bottom: 1px solid #e6e8ec;
   font-family: var(--font-ibm-plex-mono), monospace;
   padding-inline: var(--home-gutter);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .board:not(:has(:focus-visible)) {
+    position: sticky;
+    top: min(0px, 100svh - var(--board-height, 100svh));
+  }
 }
 .dots {
   color: var(--dot-color);
